@@ -1,0 +1,551 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* O EQUILÍBRIO PERFEITO: Nem escuro, nem branco. Um verde estádio moderno e médio */
+    --bg-color: #1e463a;      
+    --panel-color: #152e3c;   /* Azul noturno nítido para os painéis */
+    --text-dark: #ffffff;
+    --text-soft: #a3e635;     /* Verde limão vibrante para textos secundários */
+    
+    /* Cores da Copa vibrantes nos detalhes */
+    --rose-burned: #0066ff;   /* Azul Royal */
+    --terracotta: #00cc66;    /* Verde Bandeira vivo */
+    --gold-vintage: #ffcc00;  /* Amarelo Ouro */
+    
+    --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.3);
+    --transition-base: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    bottom: 5%;
+    right: -30px;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle at 30% 30%, var(--gold-vintage) 2px, transparent 2px),
+                radial-gradient(circle at 70% 70%, var(--rose-burned) 2px, transparent 2px);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+    background-repeat: no-repeat;
+    background-color: rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+    box-shadow: inset -10px -10px 20px rgba(0,0,0,0.2), inset 10px 10px 20px rgba(255,255,255,0.05);
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    bottom: 5%;
+    right: -30px;
+    width: 280px;
+    height: 280px;
+    background: repeating-linear-gradient(45deg, rgba(255, 204, 0, 0.05) 0px, rgba(255, 204, 0, 0.05) 2px, transparent 2px, transparent 8px);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.trophy-bg {
+    position: fixed;
+    bottom: 3%;
+    left: -20px;
+    width: 200px;
+    height: 200px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.15;
+}
+
+.trophy-bg svg {
+    width: 100%;
+    height: 100%;
+}
+
+.background-pattern {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle at 10% 20%, rgba(255, 204, 0, 0.05) 2%, transparent 2.5%);
+    background-size: 28px 28px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+header {
+    width: 100%;
+    text-align: center;
+    background: rgba(21, 46, 60, 0.85);
+    backdrop-filter: blur(12px);
+    padding: 28px 20px 20px 20px;
+    border-bottom: 3px solid var(--gold-vintage);
+    position: relative;
+    z-index: 2;
+    box-shadow: var(--shadow-sm);
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    margin: 0;
+    font-size: 1.9rem;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--gold-vintage) 20%, #ff9900 70%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+header p {
+    color: #00ffcc;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+main {
+    width: 94%;
+    max-width: 620px;
+    padding: 28px 0 32px 0;
+    position: relative;
+    z-index: 2;
+}
+
+.install-container {
+    width: 100%;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.install-btn {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    color: white;
+    background: linear-gradient(105deg, #0052cc 0%, #0033aa 100%);
+    border: none;
+    border-radius: 60px;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(0, 82, 204, 0.3);
+    transition: var(--transition-base);
+    letter-spacing: 0.3px;
+}
+
+.install-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 82, 204, 0.45);
+    background: linear-gradient(105deg, #0066ff, #0044cc);
+}
+
+.action-panel {
+    background: rgba(21, 46, 60, 0.8);
+    backdrop-filter: blur(4px);
+    padding: 16px;
+    border-radius: 30px;
+    margin-bottom: 32px;
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border: 1px solid rgba(0, 204, 102, 0.2);
+}
+
+#open-pack-btn {
+    width: 100%;
+    padding: 16px 20px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    color: #152e3c;
+    background: linear-gradient(105deg, var(--gold-vintage) 0%, #ffa600 100%);
+    border: none;
+    border-radius: 60px;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(255, 204, 0, 0.3);
+    transition: var(--transition-base);
+    letter-spacing: 0.5px;
+}
+
+#open-pack-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 26px rgba(255, 204, 0, 0.45);
+    background: linear-gradient(105deg, #fff066, var(--gold-vintage));
+}
+
+#open-pack-btn:active {
+    transform: scale(0.97);
+}
+
+#open-pack-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.clear-btn {
+    width: 100%;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ff4d4d;
+    background: rgba(255, 77, 77, 0.1);
+    border: 1px solid rgba(255, 77, 77, 0.3);
+    border-radius: 60px;
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.clear-btn:hover {
+    background: #ff4d4d;
+    color: white;
+}
+
+.album-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--gold-vintage);
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--terracotta);
+    padding-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.badge-count {
+    background: rgba(255, 204, 0, 0.15);
+    padding: 4px 14px;
+    border-radius: 40px;
+    font-size: 1rem;
+    font-family: 'Inter';
+    font-weight: 700;
+    color: var(--gold-vintage);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 24px;
+}
+
+.sticker-card {
+    position: relative;
+    background: #1c3d4a;
+    border-radius: 28px;
+    padding: 16px 12px 18px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    transition: var(--transition-base);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: var(--shadow-sm);
+    cursor: default;
+}
+
+.sticker-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold-vintage);
+    box-shadow: 0 16px 28px -8px rgba(0, 0, 0, 0.5);
+    background: #234c5c;
+}
+
+.card-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #152e3c, #0d1e26);
+    object-fit: cover;
+    border: 3px solid rgba(0, 204, 102, 0.5);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    margin-top: 8px;
+    transition: transform 0.2s;
+}
+
+.sticker-card:hover .card-photo {
+    transform: scale(1.02);
+    border-color: var(--gold-vintage);
+}
+
+.card-info {
+    text-align: center;
+    width: 100%;
+    margin-top: 14px;
+}
+
+.sticker-card.lendaria {
+    background: linear-gradient(125deg, #443300, #221a00);
+    border: 2px solid var(--gold-vintage);
+    box-shadow: 0 6px 20px rgba(255, 204, 0, 0.3);
+    animation: soft-glow 2.2s infinite alternate;
+}
+
+.sticker-card.ouro {
+    background: radial-gradient(ellipse at 30% 20%, #3a331a, #1f1b0d);
+    border: 1px solid rgba(255, 204, 0, 0.7);
+    box-shadow: 0 4px 12px rgba(255, 204, 0, 0.2);
+}
+
+.sticker-card.normal {
+    background: #1c3d4a;
+    border-left: 4px solid var(--terracotta);
+}
+
+.card-flag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    font-family: system-ui, sans-serif;
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: white;
+    line-height: 1;
+    display: inline-block;
+}
+
+.card-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.2px;
+    line-height: 1.3;
+    margin-bottom: 4px;
+}
+
+.card-country {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    background: rgba(0, 204, 102, 0.2);
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 40px;
+    color: #00ff88;
+    letter-spacing: 0.5px;
+}
+
+.card-rarity {
+    font-size: 0.6rem;
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 3px 8px;
+    border-radius: 26px;
+    color: var(--gold-vintage);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.delete-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    background: rgba(255, 77, 77, 0.95);
+    color: white;
+    border: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.sticker-card:hover .delete-btn {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.delete-btn:hover {
+    background: #ff1a1a;
+    transform: scale(1.05);
+}
+
+.sticker-card.vazio {
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px dashed rgba(255, 255, 255, 0.2);
+    box-shadow: none;
+    opacity: 0.4;
+}
+
+.sticker-card.vazio .card-photo {
+    filter: grayscale(100%) brightness(60%);
+    opacity: 0.15;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.sticker-card.vazio .card-name {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.badge-repetida {
+    position: absolute;
+    top: 40px;
+    right: 14px;
+    background: #ff7a00;
+    color: white;
+    font-size: 0.55rem;
+    font-weight: 800;
+    padding: 3px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    z-index: 2;
+}
+
+.colar-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: white;
+    background: var(--terracotta);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.colar-btn:hover {
+    background: #00aa55;
+    transform: scale(1.03);
+}
+
+.descolar-btn {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    background: rgba(255, 77, 77, 0.95);
+    color: white;
+    border: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-base);
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    z-index: 3;
+}
+
+.sticker-card:hover .descolar-btn {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.descolar-btn:hover {
+    background: #ff1a1a;
+    transform: scale(1.05);
+}
+
+@keyframes soft-glow {
+    0% {
+        box-shadow: 0 4px 10px rgba(255, 204, 0, 0.15);
+        border-color: rgba(255, 204, 0, 0.4);
+    }
+    100% {
+        box-shadow: 0 12px 24px rgba(255, 204, 0, 0.45);
+        border-color: var(--gold-vintage);
+    }
+}
+
+.album-footer {
+    text-align: center;
+    padding: 24px 16px 28px;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.6);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 20px;
+    width: 100%;
+    background: rgba(21, 46, 60, 0.6);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 480px) {
+    .grid {
+        gap: 16px;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+    
+    .card-photo {
+        width: 85px;
+        height: 85px;
+    }
+    
+    header h1 {
+        font-size: 1.5rem;
+    }
+    
+    body::before,
+    body::after {
+        transform: scale(0.7);
+        right: -60px;
+        bottom: -10px;
+    }
+}
+
+#grid-stickers p {
+    grid-column: 1 / -1;
+    text-align: center;
+    background: rgba(21, 46, 60, 0.7);
+    padding: 48px 20px;
+    border-radius: 48px;
+    color: #00ffcc;
+    font-weight: 500;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}

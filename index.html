@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Álbum de Figurinhas - Copa 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" href="icon-192.png">
+</head>
+<body>
+    <div class="trophy-bg">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30 25 L70 25 L75 40 L65 55 L50 60 L35 55 L25 40 L30 25Z" fill="#D4AF37" stroke="#B8860B" stroke-width="2"/>
+            <rect x="45" y="60" width="10" height="15" fill="#D4AF37" stroke="#B8860B" stroke-width="1.5"/>
+            <path d="M35 75 L65 75 L60 85 L40 85 L35 75Z" fill="#D4AF37" stroke="#B8860B" stroke-width="1.5"/>
+            <circle cx="50" cy="22" r="4" fill="#FFD700" stroke="#B8860B" stroke-width="1"/>
+            <path d="M25 40 L20 35 L22 28 L30 25" stroke="#D4AF37" stroke-width="2" fill="none"/>
+            <path d="M75 40 L80 35 L78 28 L70 25" stroke="#D4AF37" stroke-width="2" fill="none"/>
+        </svg>
+    </div>
+
+    <header>
+        <h1>🏆 ÁLBUM COPA 2026 🏆</h1>
+        <p>✦ Colecione os maiores craques do planeta ✦</p>
+    </header>
+
+    <main>
+        <div id="install-banner" class="install-container" style="display: none;">
+            <button id="install-app-btn" class="install-btn">📲 Instalar Aplicativo no Celular</button>
+        </div>
+
+        <section class="action-panel">
+            <button id="open-pack-btn"> Abrir Pacotinho (Ganhar 3) </button>
+            <button id="clear-album-btn" class="clear-btn">Limpar Álbum Completo</button>
+        </section>
+
+        <section class="album-section">
+            <h2>
+                <span>📖 Meu Álbum (<span id="album-progress">0</span>/<span id="album-total">0</span>)</span>
+            </h2>
+            <div id="grid-album" class="grid"></div>
+        </section>
+
+        <br><br>
+
+        <section class="album-section">
+            <h2>
+                <span>📸 Pacote Aberto / Inventário</span>
+                <span id="count" class="badge-count">0</span>
+            </h2>
+            <div id="grid-stickers" class="grid"></div>
+        </section>
+    </main>
+
+    <footer class="album-footer">
+        <p>✨ Edição Copa do Mundo 2026 — Complete seu álbum! ✨</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

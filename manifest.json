@@ -1,0 +1,24 @@
+{
+  "short_name": "Álbum 2026",
+  "name": "Álbum de Figurinhas - Copa do Mundo PWA",
+  "description": "Colecione os maiores craques do futebol mundial no seu álbum oficial.",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ],
+  "start_url": "/index.html",
+  "background_color": "#f7f1eb",
+  "theme_color": "#b87373",
+  "display": "standalone",
+  "orientation": "portrait"
+}
